@@ -1,0 +1,1 @@
+import{g as r}from"./hitTestSelectUtils-9G1VV6DO.js";import{n}from"./RouteLayerInteraction-Chpzo2ps.js";import{n as o}from"./PointSnappingHint-CsG1GUAb.js";class m extends n{constructor(t){super({...t,constraint:new r(t.targetPoint)})}get hints(){return[new o(this.targetPoint,this.isDraped,this.domain)]}}export{m as r};
