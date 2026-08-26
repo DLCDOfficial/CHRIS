@@ -153,21 +153,6 @@ function extendLayerListWithLegend(layer_list_component) {
   };
 }
 
-function extendLayerListWithLegend2(layer_list_component) {
-    layer_list_component.filterPredicate = (item) => {
-        return item.layer.type !== "tile";
-    };
-
-    layer_list_component.listItemCreatedFunction = (event) => {
-        const { item } = event;
-
-        console.log(
-            "TITLE:", item.layer.title,
-            "TYPE:", item.layer.type
-        );
-
-    // Your opacity/source code here...
-};};
 
 /**
  *  Create a FeatureLayer of hexagons from a list of unique hex IDs.
