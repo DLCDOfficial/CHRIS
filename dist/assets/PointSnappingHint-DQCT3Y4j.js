@@ -1,0 +1,1 @@
+import{aH as i}from"./index-DDjMwtPE.js";import{a as n}from"./hitTestSelectUtils-DT0muw40.js";class o extends n{constructor(t,s,r){super(s,r),this.point=t}equals(t){return t instanceof o&&i(this.point,t.point)}}export{o as n};
