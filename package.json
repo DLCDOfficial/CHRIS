@@ -4,7 +4,7 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
-    "build": "vite build && mkdir ./dist/data && cp ./data/* ./dist/data/",
+    "build": "vite build && cp -R ./data ./dist/",
     "preview": "vite preview",
     "write": "node ./parquet_writer/index.js && cp ./parquet_writer/data/*.parquet ./data/"
   },
