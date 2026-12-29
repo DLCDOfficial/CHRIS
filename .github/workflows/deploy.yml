@@ -28,9 +28,13 @@ jobs:
       - uses: actions/configure-pages@v5
       - run: npm ci
       - run: npm run build
+      - name: Stage build under dist
+        run: |
+          mkdir -p pages
+          cp -a dist pages/dist
       - uses: actions/upload-pages-artifact@v3
         with:
-          path: ./dist
+          path: ./pages
 
   deploy:
     environment:
