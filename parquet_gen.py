@@ -107,7 +107,7 @@ for place in places:
       ) AS ugb_pct_rank
     FROM data_table
   )
-  TO './data/{city}.parquet'
+  TO './public/data/{city}.parquet'
   (FORMAT PARQUET,
   COMPRESSION SNAPPY);
   """
@@ -140,7 +140,7 @@ for place in places:
     percent_rank() OVER (PARTITION BY var ORDER BY region_pct_rank) AS ugb_pct_rank
   FROM aggregated
   )
-  TO './data/{city}_low.parquet'
+  TO './public/data/{city}_low.parquet'
   (FORMAT PARQUET, 
   COMPRESSION SNAPPY);"""
 
@@ -149,6 +149,6 @@ for place in places:
 places_df = pd.DataFrame(places, columns = ['name'])
 ha_df = pd.DataFrame(harm_asset)
 
-places_df.to_parquet("places.parquet", index=False)
-ha_df.to_parquet("harms_assets.parquet", index=False)
+places_df.to_parquet("./public/data/places.parquet", index=False)
+ha_df.to_parquet("./public/data/harms_assets.parquet", index=False)
 

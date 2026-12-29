@@ -4,9 +4,9 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
-    "build": "vite build && cp -R ./data ./dist/",
+    "build": "vite build",
     "preview": "vite preview",
-    "write": "node ./parquet_writer/index.js && cp ./parquet_writer/data/*.parquet ./data/"
+    "write": "node ./parquet_writer/index.js && cp ./parquet_writer/data/*.parquet ./public/data/"
   },
   "dependencies": {
     "@arcgis/core": "~4.34.8",
