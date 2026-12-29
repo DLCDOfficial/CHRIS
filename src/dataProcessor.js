@@ -14,7 +14,36 @@ import { snappyUncompressor } from 'hysnappy';
 export async function loadParquet(filename) {
   const { asyncBufferFromUrl, parquetQuery } = await import('hyparquet');
   const prefix = import.meta.env.VITE_PATH;
-  const file = await asyncBufferFromUrl({ url: `${prefix}/${filename}` });
+  const url = `${prefix}/${filename}`;
+  const nativeFetch = globalThis.fetch;
+  const fetchForHyparquet = async (input, init) => {
+    if (init?.method !== 'HEAD') {
+      return nativeFetch(input, init);
+    }
+
+    const headers = new Headers(init.headers);
+    headers.set('Range', 'bytes=0-0');
+    const response = await nativeFetch(input, {
+      ...init,
+      method: 'GET',
+      headers,
+    });
+    const contentRange = response.headers.get('Content-Range');
+    const byteLength = contentRange?.match(/\/(\d+)$/)?.[1];
+
+    if (!response.ok || !byteLength) {
+      throw new Error(`could not determine byte length for ${url}`);
+    }
+
+    return new Response(null, {
+      status: 200,
+      headers: { 'Content-Length': byteLength },
+    });
+  };
+  const file = await asyncBufferFromUrl({
+    url,
+    fetch: fetchForHyparquet,
+  });
 
   return parquetQuery({
     file,
